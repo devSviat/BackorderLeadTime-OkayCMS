@@ -35,8 +35,8 @@ jobs:
       fail-fast: false
       matrix:
         # Модулі вимагають PHP 8.5+ — версії, на якій стоять сток 4.5.3 і форк і
-        # на якій модуль перевіряють.
-        php: ['8.5']
+        # на якій модуль перевіряють. 8.6 — щоб нова версія PHP не ламала модуль.
+        php: ['8.5', '8.6']
     steps:
       - uses: actions/checkout@v7
 
@@ -71,6 +71,10 @@ jobs:
             repo: devSviat/OkayCMS-Fork
             ref: main
             php: '8.5'
+          - target: fork
+            repo: devSviat/OkayCMS-Fork
+            ref: main
+            php: '8.6'
     steps:
       - name: Check out the module
         uses: actions/checkout@v7
